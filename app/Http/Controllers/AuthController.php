@@ -13,17 +13,16 @@ class AuthController extends Controller
     public function register(Request $request){
         $validated = $request->validate([
             'name'=>'required|string|max:255',
-            "email"=> "required|email|max:255|unique:user,email", 
-            'password'=> 'required|string|min:8|confirmed'
+            "email"=> "required|email|max:255|unique:users,email",  //ele vai procurar na coluna users
+            'password'=> 'required|string|min:8|confirmed' //confirmed pede pra confirmar rs;
         ]);
 
         $user = User::create([
             'name'=> $validated['name'],
             'email'=>$validated['email'],
-            'password'=> Hash::make($validated['password']), //armazena como hash
-
-     
+            'password'=> Hash::make($validated['password']), //armazena como hash  
         ]);
+
         return response()->json($user,201);
     }
     public function login(Request $request){
@@ -51,5 +50,6 @@ class AuthController extends Controller
         $request->user()->currentAcessToken()->delete(); 
         return response()->noContent();
     }
-    
+
 }
+//    "token": "1|WX5WhKn7u3BSqcBYg7VOPbBrJqAPzcuPxa9L77r7edc3ed8c"
