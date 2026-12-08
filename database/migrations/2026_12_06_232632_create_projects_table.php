@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('user_id') #Chave estrangeira para relacionar o projeto com o usuario
                 ->constrained('users') #referencia o id da tabela "users"
-                ->cascadeOnDelete(); #deletar projetos junto com usuario
+                ->cascadeOnDelete(); 
 
             $table->string('title');
             $table->text('description')->nullable();
