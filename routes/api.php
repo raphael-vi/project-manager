@@ -25,6 +25,7 @@ Route::middleware('auth:sanctum')->group(function () { //aqui estamos protegendo
     ]);
     Route::apiResource('projects',ProjectController::class);
     Route::apiResource('tasks',TaskController::class);
-    Route::apiResource('categories', CategoryController::class);
+    Route::apiResource('categories', CategoryController::class)
+                ->only('index','show','store'); //qualquer usuario pode excluir e editar categorias mas isso afetaria as categorias dos outros usuários. Aqui eu restrinjo o que pode ser feito com categories por enquanto
 
 });

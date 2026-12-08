@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Project;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 
 class ProjectController extends Controller
 {
@@ -37,17 +38,17 @@ class ProjectController extends Controller
 
     public function show(Project $project)
     {
-        
-        // o laravel pega o ID de parametro e busca antes de chamar esse método, e associa pelo nome
-        // é tipo isso $project = Project::findOrFail(42); $controller->show($project);
-        //a variável project ja contem o projeto carregado do banco.
+        Gate::authorize('view',$project);
 
-        return response()->json($project);
-
+        return response()->json(
+            $project->load('tasks.categories')
+        );
     }
 
     public function update(Request $request, Project $project)
     {
+        Gate::authorize('update', $project); //se a policy retornar false o Laravel interrompe aqui mesmo e manda 403
+
         $validated = $request->validate([
             'title'=>'sometimes|required|string|max:255',
             //sometimes, pra não obrigar a enviar novamente o titulo
@@ -57,11 +58,12 @@ class ProjectController extends Controller
 
         return response()->json($project);
 
-        //ela chama a ela mesma?
     }
 
     public function destroy(Project $project)
-    {
+    {   
+        Gate::authorize('delete', $project);
+
         $project ->delete();
         return response()->noContent(); //204 bem sucedida
         //Nosso migrations tem o cascadeOnDelete, então quando
