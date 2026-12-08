@@ -8,10 +8,17 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Laravel\Sanctum\HasApiTokens;
+
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable;
+    use HasApiTokens, HasFactory, Notifiable; //Isso são Traits, traits são uma espécie de classe que permite que vc use os métodos dela sem extender heranças adicionais pelo 'use'.
+
+    //para fins de estudo: uma coisa interessante é que o PHP utiliza 'use' diferente dependendo do contexto.
+    // fora de uma classe ele importa um namespace
+    // dentro de uma classe ele permite usar um método de um trait   
+    // numa função anonima permite capturar variáveis externas;
 
     /**
      * The attributes that are mass assignable.
