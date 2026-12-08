@@ -28,9 +28,3 @@ Route::middleware('auth:sanctum')->group(function () { //aqui estamos protegendo
     Route::apiResource('categories', CategoryController::class);
 
 });
-
-
-
-
-##  Route::get('/projects',[
-//    ProjectController::class, 'index'

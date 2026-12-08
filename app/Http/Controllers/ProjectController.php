@@ -10,11 +10,13 @@ class ProjectController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $projects = Project::all();
+       $projects =$request->user()
+                    ->projects()
+                    ->get();
+
         return response()->json($projects);
-        
     }
 
     /**
@@ -23,27 +25,16 @@ class ProjectController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'user_id'=>'required|exists:users,id',
             'title'=>'required|string|max:255',
             'description'=>'nullable|string'
-            //LARAVEL tem seu proprio sistema de validação
-            //regras são separadas por '|'
-            //Se falhar HTTP 422.
-
         ]);
         //Não foi instanciado objeto "Request", o laravel recebe http
         // e fornece automaticamente um objeto pra atender (dependecy injection)
-    
-        
-        $project = Project::create($validated);
 
+        $project = $request->user()->projects()->create($validated); //o relacionamento vai preencher o id;
         return response()->json($project, 201);
-
     }
 
-    /**
-     * Display the specified resource.
-     */
     public function show(Project $project)
     {
         
@@ -55,9 +46,6 @@ class ProjectController extends Controller
 
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, Project $project)
     {
         $validated = $request->validate([
