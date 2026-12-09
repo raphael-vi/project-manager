@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{base_url}}/logout"
+method: POST
+scripts:
+  - type: afterResponse
+    code: "if (pm.response.code === 204) {\r
+
+      \    pm.collectionVariables.set(\"token\", \"\");\r
+
+      }"
+    language: text/javascript
+order: 4000

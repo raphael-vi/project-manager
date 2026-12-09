@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{base_url}}/register"
+method: POST
+headers:
+  Key: Value
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: "{\r
+
+    \    \"name\": \"Usuario de teste\",\r
+
+    \    \"email\": \"{{email}}\",\r
+
+    \    \"password\": \"{{password}}\",\r
+
+    \    \"password_confirmation\": \"{{password}}\"\r
+
+    }"
+order: 1000

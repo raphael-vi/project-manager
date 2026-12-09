@@ -1,0 +1,35 @@
+$kind: http-request
+url: "{{base_url}}/tasks"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"project_id\": {{project_id}},\r
+
+    \    \"title\": \"Implementar API\",\r
+
+    \    \"description\": \"Construir os endpoints RESTful\",\r
+
+    \    \"status\": \"pendente\",\r
+
+    \    \"priority\": \"alta\",\r
+
+    \    \"due_date\": \"2026-12-11\",\r
+
+    \    \"category_ids\": [{{category_id}}]\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: "if (pm.response.code === 201) {\r
+
+      \    const task = pm.response.json();\r
+
+      \r
+
+      \    pm.collectionVariables.set(\"task_id\", task.id);\r
+
+      }"
+    language: text/javascript
+order: 2000

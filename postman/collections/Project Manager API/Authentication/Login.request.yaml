@@ -1,0 +1,25 @@
+$kind: http-request
+url: "{{base_url}}/login"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"email\": \"{{email}}\",\r
+
+    \    \"password\": \"{{password}}\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: "if (pm.response.code === 200) {\r
+
+      \    const response = pm.response.json();\r
+
+      \r
+
+      \    pm.collectionVariables.set(\"token\", response.token);\r
+
+      }"
+    language: text/javascript
+order: 2000

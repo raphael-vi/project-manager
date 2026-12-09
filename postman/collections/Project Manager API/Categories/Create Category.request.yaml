@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{base_url}}/categories"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"description\": \"Backend\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: "if (pm.response.code === 201) {\r
+
+      \    const category = pm.response.json();\r
+
+      \r
+
+      \    pm.collectionVariables.set(\"category_id\", category.id);\r
+
+      }"
+    language: text/javascript
+order: 2000

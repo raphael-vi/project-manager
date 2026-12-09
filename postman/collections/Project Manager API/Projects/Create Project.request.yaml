@@ -1,0 +1,45 @@
+$kind: http-request
+url: "{{base_url}}/projects"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"title\": \"Desafio UFPA\",\r
+
+    \    \"description\": \"API de gerenciamento de projetos e tarefas\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: "if (pm.response.code === 201) {\r
+
+      \    const project = pm.response.json();\r
+
+      \r
+
+      \    pm.collectionVariables.set(\"project_id\", project.id);\r
+
+      }\r
+
+      \r
+
+      pm.test(\"Projeto criado com sucesso\", function () {\r
+
+      \    pm.response.to.have.status(201);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Projeto possui um ID\", function () {\r
+
+      \    const project = pm.response.json();\r
+
+      \r
+
+      \    pm.expect(project.id).to.be.a(\"number\");\r
+
+      });"
+    language: text/javascript
+order: 1000

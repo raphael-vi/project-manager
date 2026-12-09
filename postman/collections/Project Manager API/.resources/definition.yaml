@@ -1,0 +1,15 @@
+$kind: collection
+variables:
+  base_url: ""
+  token: ""
+  project_id: ""
+  task_id: ""
+  category_id: ""
+  email: ""
+  password: ""
+auth:
+  - id: d10ed20b-6bdb-47a4-8d45-69883575cec8
+    type: bearer
+    name: Bearer Token
+    credentials:
+      token: "{{token}}"
