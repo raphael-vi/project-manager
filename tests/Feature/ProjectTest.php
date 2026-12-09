@@ -19,6 +19,27 @@ class ProjectTest extends TestCase
         $response->assertUnauthorized();
 
     }
+
+     public function test_user_cannot_delete_another_users_project():void{
+        $owner = User::factory()->create();
+        $anotherUser = User::factory()->create();
+
+        $project = Project::create([
+            'user_id'=> $owner->id,
+            'title'=> 'Projeto privado'
+        ]);
+
+        Sanctum::actingAs($anotherUser);
+
+        $response = $this->deleteJson(
+            "api/projects/{$project->id}"
+        );
+        $response->assertForbidden(); //403
+
+        $this->assertDatabaseHas('projects', [
+            'id' => $project->id
+        ]);
+    }
     public function test_user_cannot_access_another_users_project(): void
     {
         $owner = User::factory()->create();
@@ -55,12 +76,5 @@ class ProjectTest extends TestCase
             'user_id' => $user->id,
             'title' => 'Meu projeto'
         ]);
-    }
-
-    public function test_example(): void
-    {
-        $response = $this->get('/');
-
-        $response->assertStatus(200);
     }
 }

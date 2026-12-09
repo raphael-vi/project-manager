@@ -33,8 +33,19 @@ class AuthTest extends TestCase
     }
     public function test_user_cannot_login_with_wrong_password(): void
     {
-        
+        $user=User::factory()->create([
+            'password'=>bcrypt('teste123456'),
+        ]);
+
+        $response = $this->postJson('/api/login', [
+            'email'=> $user->email,
+            'password'=> "teste54321"
+        ]);
+
+        $response->assertUnauthorized();
     }
+    
+   
 
         public function test_user_can_login(): void
     {
@@ -53,5 +64,26 @@ class AuthTest extends TestCase
             'user',
             'token'
         ]);
+    }
+
+        public function test_user_can_logout(): void
+    {
+        $user = User::factory()->create();
+
+        $token = $user->createToken('test-token')
+                    ->plainTextToken;
+
+        $response = $this->withToken($token)
+                        ->postJson('/api/logout');
+
+        $response->assertNoContent();
+
+        $this->assertDatabaseMissing(
+            'personal_access_tokens',
+            [
+                'tokenable_id' => $user->id,
+                'name' => 'test-token'
+            ]
+        );
     }
 }
