@@ -18,8 +18,8 @@ class CategoryFactory extends Factory
     public function definition(): array
     {
         return [
-            "description"=> fake()->sentence(8),
-           //
+            'description' => fake()->sentence(8),
+            //
         ];
     }
 }

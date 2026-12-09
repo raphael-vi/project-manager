@@ -2,15 +2,14 @@
 
 namespace Tests\Feature;
 
-use App\Models\User;
 use App\Models\Project;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
 
 class ProjectTest extends TestCase
 {
-    
     use RefreshDatabase;
 
     public function test_guest_cannot_acess_project(): void
@@ -20,13 +19,14 @@ class ProjectTest extends TestCase
 
     }
 
-     public function test_user_cannot_delete_another_users_project():void{
+    public function test_user_cannot_delete_another_users_project(): void
+    {
         $owner = User::factory()->create();
         $anotherUser = User::factory()->create();
 
         $project = Project::create([
-            'user_id'=> $owner->id,
-            'title'=> 'Projeto privado'
+            'user_id' => $owner->id,
+            'title' => 'Projeto privado',
         ]);
 
         Sanctum::actingAs($anotherUser);
@@ -34,12 +34,13 @@ class ProjectTest extends TestCase
         $response = $this->deleteJson(
             "api/projects/{$project->id}"
         );
-        $response->assertForbidden(); //403
+        $response->assertForbidden(); // 403
 
         $this->assertDatabaseHas('projects', [
-            'id' => $project->id
+            'id' => $project->id,
         ]);
     }
+
     public function test_user_cannot_access_another_users_project(): void
     {
         $owner = User::factory()->create();
@@ -48,10 +49,10 @@ class ProjectTest extends TestCase
 
         $project = Project::create([
             'user_id' => $owner->id,
-            'title' => 'Projeto privado'
+            'title' => 'Projeto privado',
         ]);
 
-        Sanctum::actingAs($anotherUser); //simula um usuario autenticado
+        Sanctum::actingAs($anotherUser); // simula um usuario autenticado
 
         $response = $this->getJson(
             "/api/projects/{$project->id}"
@@ -59,6 +60,7 @@ class ProjectTest extends TestCase
 
         $response->assertForbidden();
     }
+
     public function test_user_can_create_project(): void
     {
         $user = User::factory()->create();
@@ -67,14 +69,14 @@ class ProjectTest extends TestCase
 
         $response = $this->postJson('/api/projects', [
             'title' => 'Meu projeto',
-            'description' => 'Projeto de teste'
+            'description' => 'Projeto de teste',
         ]);
 
         $response->assertCreated();
 
         $this->assertDatabaseHas('projects', [
             'user_id' => $user->id,
-            'title' => 'Meu projeto'
+            'title' => 'Meu projeto',
         ]);
     }
 }

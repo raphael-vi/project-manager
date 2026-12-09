@@ -2,8 +2,8 @@
 
 namespace Database\Factories;
 
-use App\Models\User;
 use App\Models\Project;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -19,9 +19,9 @@ class ProjectFactory extends Factory
     public function definition(): array
     {
         return [
-            'user_id' => User::factory(), //será que ele pega o id automaticamente?
-            'title'=>fake()->sentence(5),
-            'description'=> fake()->paragraph()
+            'user_id' => User::factory(), // será que ele pega o id automaticamente?
+            'title' => fake()->sentence(5),
+            'description' => fake()->paragraph(),
 
         ];
     }

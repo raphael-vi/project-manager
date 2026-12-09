@@ -13,9 +13,9 @@ return new class extends Migration
     {
         Schema::create('tasks', function (Blueprint $table) {
             $table->id();
-            $table ->foreignId('project_id')
-                   ->constrained('projects')
-                   ->cascadeOnDelete();
+            $table->foreignId('project_id')
+                ->constrained('projects')
+                ->cascadeOnDelete();
 
             $table->string('title');
             $table->text('description')->nullable();
@@ -23,7 +23,7 @@ return new class extends Migration
                 ->default('pendente');
 
             $table->string('priority')
-                   ->default('media');
+                ->default('media');
             $table->date('due_date')->nullable();
 
             $table->timestamps();

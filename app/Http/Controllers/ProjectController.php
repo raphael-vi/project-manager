@@ -13,9 +13,9 @@ class ProjectController extends Controller
      */
     public function index(Request $request)
     {
-       $projects =$request->user()
-                    ->projects()
-                    ->get();
+        $projects = $request->user()
+            ->projects()
+            ->get();
 
         return response()->json($projects);
     }
@@ -26,19 +26,20 @@ class ProjectController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'title'=>'required|string|max:255',
-            'description'=>'nullable|string'
+            'title' => 'required|string|max:255',
+            'description' => 'nullable|string',
         ]);
-        //Não foi instanciado objeto "Request", o laravel recebe http
+        // Não foi instanciado objeto "Request", o laravel recebe http
         // e fornece automaticamente um objeto pra atender (dependecy injection)
 
-        $project = $request->user()->projects()->create($validated); //o relacionamento vai preencher o id;
+        $project = $request->user()->projects()->create($validated); // o relacionamento vai preencher o id;
+
         return response()->json($project, 201);
     }
 
     public function show(Project $project)
     {
-        Gate::authorize('view',$project);
+        Gate::authorize('view', $project);
 
         return response()->json(
             $project->load('tasks.categories')
@@ -47,12 +48,12 @@ class ProjectController extends Controller
 
     public function update(Request $request, Project $project)
     {
-        Gate::authorize('update', $project); //se a policy retornar false o Laravel interrompe aqui mesmo e manda 403
+        Gate::authorize('update', $project); // se a policy retornar false o Laravel interrompe aqui mesmo e manda 403
 
         $validated = $request->validate([
-            'title'=>'sometimes|required|string|max:255',
-            //sometimes, pra não obrigar a enviar novamente o titulo
-            'description'=>'sometimes|nullable|string'
+            'title' => 'sometimes|required|string|max:255',
+            // sometimes, pra não obrigar a enviar novamente o titulo
+            'description' => 'sometimes|nullable|string',
         ]);
         $project->update($validated);
 
@@ -61,12 +62,13 @@ class ProjectController extends Controller
     }
 
     public function destroy(Project $project)
-    {   
+    {
         Gate::authorize('delete', $project);
 
-        $project ->delete();
-        return response()->noContent(); //204 bem sucedida
-        //Nosso migrations tem o cascadeOnDelete, então quando
+        $project->delete();
+
+        return response()->noContent(); // 204 bem sucedida
+        // Nosso migrations tem o cascadeOnDelete, então quando
         // for excluido um projeto também serão excluidas as tarefas
         // e as categorias associadas.
 

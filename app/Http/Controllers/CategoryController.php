@@ -12,7 +12,8 @@ class CategoryController extends Controller
      */
     public function index()
     {
-        $categories=Category::all();
+        $categories = Category::all();
+
         return response()->json($categories);
     }
 
@@ -22,7 +23,7 @@ class CategoryController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'description'=>'required|string|max:255'
+            'description' => 'required|string|max:255',
         ]);
         $category = Category::create($validated);
 
@@ -34,7 +35,7 @@ class CategoryController extends Controller
      */
     public function show(Category $category)
     {
-        return response()->json($category); 
+        return response()->json($category);
     }
 
     /**
@@ -43,7 +44,7 @@ class CategoryController extends Controller
     public function update(Request $request, Category $category)
     {
         $validated = $request->validate([
-            'description'=>'required|string|max:255']);
+            'description' => 'required|string|max:255']);
 
         $category->update($validated);
 
@@ -55,7 +56,8 @@ class CategoryController extends Controller
      */
     public function destroy(Category $category)
     {
-        $category ->delete();
-        return response()->noContent(); //204
+        $category->delete();
+
+        return response()->noContent(); // 204
     }
 }

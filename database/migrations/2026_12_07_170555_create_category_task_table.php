@@ -12,21 +12,21 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('category_task', function (Blueprint $table) {
-            $table->foreignId('task_id') //fica atrelado a chave estrangeira da tarefa;
-            ->constrained('tasks')
-            ->cascadeOnDelete(); 
-    
-            $table->foreignId('category_id') 
+            $table->foreignId('task_id') // fica atrelado a chave estrangeira da tarefa;
+                ->constrained('tasks')
+                ->cascadeOnDelete();
+
+            $table->foreignId('category_id')
                 ->constrained('categories')
                 ->cascadeOnDelete();
-            
-            $table->primary(['task_id','category_id']);
-            //acima estamos determinando que a chave primaria é composta
-            //do id de task + category e que ela seja única;
 
-            //que daí uma categoria nao pode ser associada duas vezes
-            //a uma mesma tarefa;
-        
+            $table->primary(['task_id', 'category_id']);
+            // acima estamos determinando que a chave primaria é composta
+            // do id de task + category e que ela seja única;
+
+            // que daí uma categoria nao pode ser associada duas vezes
+            // a uma mesma tarefa;
+
         });
     }
 

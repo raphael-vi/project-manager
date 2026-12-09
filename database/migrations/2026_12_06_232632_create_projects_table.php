@@ -13,9 +13,9 @@ return new class extends Migration
     {
         Schema::create('projects', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id') #Chave estrangeira para relacionar o projeto com o usuario
-                ->constrained('users') #referencia o id da tabela "users"
-                ->cascadeOnDelete(); 
+            $table->foreignId('user_id') // Chave estrangeira para relacionar o projeto com o usuario
+                ->constrained('users') // referencia o id da tabela "users"
+                ->cascadeOnDelete();
 
             $table->string('title');
             $table->text('description')->nullable();

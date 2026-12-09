@@ -8,7 +8,7 @@ use Tests\TestCase;
 
 class AuthTest extends TestCase
 {
-    use RefreshDatabase; //preparar o banco de testes e separa-los
+    use RefreshDatabase; // preparar o banco de testes e separa-los
 
     /**
      * A basic feature test example.
@@ -20,61 +20,60 @@ class AuthTest extends TestCase
             'name' => 'Raphael',
             'email' => 'teste@example.com',
             'password' => 'teste123456',
-            'password_confirmation' => 'teste123456'
-        ]); //simula um POST
+            'password_confirmation' => 'teste123456',
+        ]); // simula um POST
 
-        //AAA -  Arrange, Act, Assert
+        // AAA -  Arrange, Act, Assert
 
-        $response->assertCreated(); //201?
+        $response->assertCreated(); // 201?
 
-        $this ->assertDatabaseHas('users',[ //Checa se foi criado no banco de dados mesmo
-            'email'=> 'teste@example.com'
+        $this->assertDatabaseHas('users', [ // Checa se foi criado no banco de dados mesmo
+            'email' => 'teste@example.com',
         ]);
     }
+
     public function test_user_cannot_login_with_wrong_password(): void
     {
-        $user=User::factory()->create([
-            'password'=>bcrypt('teste123456'),
-        ]);
-
-        $response = $this->postJson('/api/login', [
-            'email'=> $user->email,
-            'password'=> "teste54321"
-        ]);
-
-        $response->assertUnauthorized();
-    }
-    
-   
-
-        public function test_user_can_login(): void
-    {
         $user = User::factory()->create([
-            'password' => bcrypt('teste123456')
+            'password' => bcrypt('teste123456'),
         ]);
 
         $response = $this->postJson('/api/login', [
             'email' => $user->email,
-            'password' => 'teste123456'
+            'password' => 'teste54321',
+        ]);
+
+        $response->assertUnauthorized();
+    }
+
+    public function test_user_can_login(): void
+    {
+        $user = User::factory()->create([
+            'password' => bcrypt('teste123456'),
+        ]);
+
+        $response = $this->postJson('/api/login', [
+            'email' => $user->email,
+            'password' => 'teste123456',
         ]);
 
         $response->assertOk();
 
         $response->assertJsonStructure([
             'user',
-            'token'
+            'token',
         ]);
     }
 
-        public function test_user_can_logout(): void
+    public function test_user_can_logout(): void
     {
         $user = User::factory()->create();
 
         $token = $user->createToken('test-token')
-                    ->plainTextToken;
+            ->plainTextToken;
 
         $response = $this->withToken($token)
-                        ->postJson('/api/logout');
+            ->postJson('/api/logout');
 
         $response->assertNoContent();
 
@@ -82,7 +81,7 @@ class AuthTest extends TestCase
             'personal_access_tokens',
             [
                 'tokenable_id' => $user->id,
-                'name' => 'test-token'
+                'name' => 'test-token',
             ]
         );
     }
